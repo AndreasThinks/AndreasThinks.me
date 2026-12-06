@@ -9,7 +9,11 @@ PyYAML and no API key. For every published post it:
 3. assigns a topic from topics.yml by tag overlap, falling back to the
    nearest topic in text space for posts with no mapped tags;
 4. links each post to its two nearest neighbours in text space and to every
-   post it shares a tag with. includes/post-atlas.js lays the graph out.
+   post it shares a tag with. includes/post-atlas.js lays the graph out;
+5. suggests changes to topics.yml: groups of posts that fit no topic well
+   (maybe a new topic), and posts whose text sits closer to another topic.
+   These are printed with the build and kept in post-map.json under
+   "suggestions"; nothing changes until topics.yml is edited by hand.
 
 Output: post-map.json at the project root, copied to the site as a resource.
 """
@@ -154,6 +158,60 @@ def edges(Z, posts, ignore):
     return [[a, b, round(w, 3)] for (a, b), w in sorted(out.items())]
 
 
+LOOSE = 0.3      # a post this far (cosine) or less from its own topic fits it loosely
+TOGETHER = 0.35  # loose posts at least this close to each other may form a new topic
+CLOSER = 0.15    # a post this much closer to another topic's posts may be filed wrongly
+
+
+def suggest(posts, Z, labels, topics, ignore):
+    """Hints for topics.yml. Topics stay curated by hand; this only points at what to look at."""
+    Zn = Z / (np.linalg.norm(Z, axis=1, keepdims=True) + 1e-12)
+    n = len(posts)
+
+    def fit(i, t):
+        others = [j for j in range(n) if labels[j] == t and j != i]
+        if not others:
+            return 0.0
+        c = Zn[others].mean(axis=0)
+        return float(Zn[i] @ c / (np.linalg.norm(c) + 1e-12))
+
+    own = [fit(i, labels[i]) for i in range(n)]
+    out = []
+    # 1. loose posts that sit together: maybe a topic of their own
+    loose = [i for i in range(n) if own[i] <= LOOSE]
+    seen = set()
+    for i in loose:
+        if i in seen:
+            continue
+        group, todo = [], [i]
+        while todo:
+            a = todo.pop()
+            if a in seen:
+                continue
+            seen.add(a); group.append(a)
+            todo += [b for b in loose if b not in seen and float(Zn[a] @ Zn[b]) >= TOGETHER]
+        if len(group) >= 2:
+            tags = Counter(tag for g in group for tag in posts[g]["tags"] if tag not in ignore)
+            common = [tag for tag, c in tags.most_common() if c >= 2] or [tag for tag, _ in tags.most_common(3)]
+            out.append({"kind": "new-topic", "posts": [posts[g]["title"] for g in sorted(group)], "tags": common[:4]})
+    # 2. posts whose text sits clearly closer to another topic's posts
+    for i in range(n):
+        if labels.count(labels[i]) < 2:
+            continue  # alone in its topic, so there is nothing to compare with
+        best = max(range(len(topics)), key=lambda t: fit(i, t) if t != labels[i] else -1)
+        if best != labels[i] and fit(i, best) - own[i] >= CLOSER:
+            out.append({"kind": "closer-to", "post": posts[i]["title"], "now": topics[labels[i]]["name"], "closer": topics[best]["name"],
+                        "fit": [round(own[i], 2), round(fit(i, best), 2)]})
+    for s in out:
+        if s["kind"] == "new-topic":
+            print(f"post_map: suggestion: {len(s['posts'])} posts fit no topic well but sit together; a new topic? "
+                  f"(tags: {', '.join(s['tags']) or 'none'}): " + "; ".join(f"'{p}'" for p in s["posts"]), file=sys.stderr)
+        else:
+            print(f"post_map: suggestion: '{s['post']}' is in '{s['now']}' but its text is closer to '{s['closer']}' "
+                  f"({s['fit'][0]} vs {s['fit'][1]}); retag it if that's right", file=sys.stderr)
+    return out
+
+
 def main():
     cfg = yaml.safe_load((ROOT / "topics.yml").read_text(encoding="utf-8"))
     topics, ignore = cfg["topics"], cfg.get("ignore", [])
@@ -164,6 +222,7 @@ def main():
     docs = [tokens(" ".join([p["title"]] * 3 + [p["subtitle"], p["description"]] * 2 + [" ".join(p["tags"])] * 2 + [p["body"]])) for p in posts]
     Z = lsa(tfidf(docs), k=min(12, len(posts) - 1))
     labels = assign_topics(posts, Z, topics, ignore)
+    hints = suggest(posts, Z, labels, topics, ignore)
     # a topic with no posts yet is left off the figure, so it gets no label, colour or key entry
     used = sorted(set(labels))
     for i, t in enumerate(topics):
@@ -175,6 +234,7 @@ def main():
         "topics": [t["name"] for t in topics],
         "posts": [{"href": p["href"], "title": p["title"], "tags": p["tags"], "topic": int(l)} for p, l in zip(posts, labels)],
         "edges": edges(Z, posts, ignore),
+        "suggestions": hints,
     }
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"post_map: mapped {len(posts)} posts into {len(topics)} topics", file=sys.stderr)

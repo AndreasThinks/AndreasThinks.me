@@ -944,6 +944,195 @@ main.content {
   .home-cats { display: none; }
 }
 
+/* the intro is a compact masthead: a smaller photo, the text across the width, and quick links */
+.home-page .intro-panel { grid-template-columns: 72px minmax(0, 1fr); gap: 1.3rem; align-items: center; padding: 1.05rem 1.5rem 1.05rem 1.7rem; margin: 0.6rem 0 1.8rem; }
+.home-page .profile-pic { width: 72px; }
+.home-page .intro-panel::before { top: 1.15rem; }
+.home-page .intro-copy { gap: 0.35rem; }
+.home-page .intro-copy p:first-of-type { font-size: 0.97rem; line-height: 1.55; }
+.home-page .intro-copy p { font-size: 0.92rem; }
+.hello-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+.hello { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-left: auto; }
+.hello p { display: contents; }
+.hello a.pill { font-family: var(--font-mono); font-size: 0.72rem; text-decoration: none; padding: 0.2rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 99px; color: var(--text-muted); }
+.hello a.pill.primary { border-color: var(--rail); color: var(--rail); }
+.hello a.pill:hover { background: color-mix(in srgb, var(--rail) 12%, transparent); color: var(--accent-strong); }
+
+/* the feed heading carries the post count, and its blurb is quieter */
+.home-main > h2 { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.3rem; }
+.home-main > h2 .feed-count { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; color: var(--text-meta); }
+.home-main > h2 + p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0; }
+.home-page #listing-blog-listings { margin-top: 1rem; }
+
+/* the rail stays beside the feed as you scroll; projects fold to their names until hovered */
+.home-rail { position: sticky; top: 76px; max-height: calc(100vh - 90px); overflow: auto; scrollbar-width: thin; }
+.home-page .atlas-plot { height: 330px; }
+.home-page .proj-shelf { margin: 1.4rem 0 1rem; }
+.home-page .proj-list li { padding: 0.2rem 0 0.35rem 0.9rem; }
+.home-page .proj-list .proj-line, .home-page .proj-list .proj-links { display: none; }
+.home-page .proj-list li:hover .proj-line, .home-page .proj-list li:focus-within .proj-line { display: block; }
+.home-page .proj-list li:hover .proj-links, .home-page .proj-list li:focus-within .proj-links { display: flex; }
+
+/* a tighter feed: date and reading time in the tag line (includes/home-rail.js moves them),
+   two-line excerpts, the year in the margin, and the whole input block tints on hover */
+.home-page .post-list .quarto-post { padding: 0.45rem 0; margin: 0 0 0.75rem; }
+.home-page .post-list .quarto-post::before { top: 1.05rem; }
+.home-page .post-list .quarto-post::after { top: 0.45rem; bottom: 0.45rem; }
+.home-page .post-list .listing-categories { align-items: baseline; }
+.home-page .post-list .meta-inline { margin-left: auto; font-size: 0.68rem; color: var(--text-meta); white-space: nowrap; }
+.home-page .post-list .listing-description { padding-top: 0.45rem; }
+.home-page .post-list .listing-description::before { top: 0.5rem; }
+.home-page .post-list .listing-description a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.home-page .post-list .listing-title, .home-page .post-list .listing-subtitle, .home-page .post-list .listing-categories { transition: background 0.15s ease; }
+.home-page .post-list .quarto-post:hover :is(.listing-title, .listing-subtitle, .listing-categories),
+.home-page .post-list .quarto-post.atlas-lit :is(.listing-title, .listing-subtitle, .listing-categories) { background: color-mix(in srgb, var(--rail) 7%, var(--cell)); }
+.home-page .post-list .yr { position: absolute; left: calc(-1 * var(--gutter-w)); width: calc(var(--gutter-w) - 1.2rem); top: 2.15rem; text-align: right; font-family: var(--font-mono); font-size: 0.62rem; color: var(--rail); opacity: 0.75; }
+
+@media (max-width: 991.98px) {
+  .home-rail { position: static; max-height: none; overflow: visible; }
+  .hello { margin-left: 0; }
+  .home-page .intro-panel { grid-template-columns: 1fr; }
+  .home-page .profile-pic { width: 88px; }
+}
+@media (max-width: 767.98px) {
+  .home-page .post-list .yr { display: none; }
+  .home-page .post-list .meta-inline { margin-left: 0; width: 100%; }
+}
+
+
+/* ── Homepage full map: the atlas, full screen ───────────────────────────── */
+/* includes/atlas-full.js. The atlas's corner button grows the map out of its box. Same     */
+/* terminal look as the atlas: dot grid, dotted contour hills, ◆ posts, the status line.    */
+
+.atlas-full .terrain { display: grid; grid-template-columns: minmax(0,1fr) 430px; height: calc(100vh - 64px); min-height: 620px; border-bottom: 1px solid var(--border-soft); }
+.atlas-full .map-wrap { position: relative; overflow: hidden; background: var(--bg-primary); }
+.atlas-full #map { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.atlas-full #map:active { cursor: grabbing; }
+.atlas-full #map .grid line { stroke: var(--border-subtle); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.atlas-full #map .relief path { fill: none; stroke: var(--text-meta); stroke-opacity: 0.16; vector-effect: non-scaling-stroke; }
+.atlas-full #map .hill path { vector-effect: non-scaling-stroke; transition: opacity .3s; }
+.atlas-full #map .trail { fill: none; stroke: var(--text-meta); stroke-opacity: 0.32; stroke-dasharray: 1 4; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke-opacity .2s; }
+.atlas-full #map .trail.on { stroke: var(--rail); stroke-opacity: 0.95; stroke-dasharray: none; }
+.atlas-full #map .post circle.dot { stroke: var(--bg-primary); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity .3s; }
+.atlas-full #map .post .halo { fill: none; stroke: var(--rail); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; }
+.atlas-full #map .post.on .halo { opacity: 1; }
+.atlas-full #map .post text { font-family: var(--font-body); fill: var(--text-primary); paint-order: stroke; stroke: var(--bg-primary); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; transition: opacity .25s; }
+.atlas-full #map .post.off, .atlas-full #map .hill.off { opacity: 0.12; }
+.atlas-full #map .terr { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .28em; text-anchor: middle; paint-order: stroke; stroke: var(--bg-primary); stroke-width: 4px; pointer-events: none; }
+.atlas-full #map .ping { fill: none; stroke: var(--rail); vector-effect: non-scaling-stroke; }
+.atlas-full .map-head { position: absolute; left: 1.2rem; top: 1rem; right: 4rem; pointer-events: none; }
+.atlas-full .legend { display: flex; flex-wrap: wrap; gap: .4rem; pointer-events: auto; }
+.atlas-full .legend button { display: inline-flex; align-items: center; gap: .45rem; padding: .22rem .7rem; border: 1px solid var(--border-soft); border-radius: 99px; background: color-mix(in srgb, var(--bg-panel) 88%, transparent); backdrop-filter: blur(6px); font: .7rem var(--font-mono); color: var(--text-muted); cursor: pointer; }
+.atlas-full .legend button i { width: 8px; height: 8px; border-radius: 50%; }
+.atlas-full .legend button span { opacity: .55; }
+.atlas-full .legend button:hover, .atlas-full .legend button[aria-pressed="true"] { border-color: var(--rail); color: var(--text-primary); }
+.atlas-full .zoomctl { position: absolute; right: 1rem; top: 1rem; display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: 6px; overflow: hidden; background: var(--bg-panel); }
+.atlas-full .zoomctl button { width: 32px; height: 30px; border: 0; background: none; color: var(--text-muted); font: 1rem var(--font-mono); cursor: pointer; }
+.atlas-full .zoomctl button + button { border-top: 1px solid var(--border-soft); }
+.atlas-full .zoomctl button:hover { color: var(--rail); background: var(--cell); }
+.atlas-full .timebar { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1rem; display: flex; align-items: center; gap: .8rem; padding: .45rem .8rem; border: 1px solid var(--border-soft); border-radius: 8px; background: color-mix(in srgb, var(--bg-panel) 90%, transparent); backdrop-filter: blur(6px); font: .68rem var(--font-mono); color: var(--text-meta); }
+.atlas-full #tb { flex: 1; height: 44px; overflow: visible; }
+.atlas-full #tb .bar { fill: var(--text-meta); opacity: .45; }
+.atlas-full #tb .bar.in { fill: var(--rail); opacity: .9; }
+.atlas-full #tb text { font: 9px var(--font-mono); fill: var(--text-meta); text-anchor: middle; }
+.atlas-full #tb .selection { fill: var(--rail); fill-opacity: .1; stroke: var(--rail); stroke-opacity: .6; }
+.atlas-full #tb .handle { fill: var(--rail); rx: 2; }
+.atlas-full .tb-sel { min-width: 6.5rem; text-align: right; color: var(--text-muted); }
+.atlas-full .tip { position: absolute; z-index: 5; width: 300px; padding: .7rem .9rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-panel); box-shadow: 0 10px 30px rgba(0,0,0,.25); pointer-events: none; }
+.atlas-full .tip b { display: block; font-size: .92rem; line-height: 1.3; color: var(--text-primary); }
+.atlas-full .tip .m { font: .66rem var(--font-mono); color: var(--text-meta); margin: .25rem 0 .4rem; }
+.atlas-full .tip p { margin: 0; font-size: .8rem; line-height: 1.45; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.atlas-full .panel { display: flex; flex-direction: column; min-height: 0; overflow: auto; scrollbar-width: thin; border-left: 1px solid var(--border-soft); background: var(--bg-panel); padding: 1.2rem 1.3rem 1.5rem; }
+.atlas-full .p-head { display: flex; align-items: baseline; gap: .7rem; margin: 1.1rem 0 .2rem; }
+.atlas-full .p-head h2 { margin: 0 !important; font-size: 1.15rem; }
+.atlas-full .p-count { font: .7rem var(--font-mono); color: var(--text-meta); }
+.atlas-full .p-hint { font-size: .78rem; color: var(--text-meta); margin: 0 0 .8rem; }
+.atlas-full .p-list { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+.atlas-full .p-list li { position: relative; margin: 0 0 .55rem; border-radius: 6px; background: var(--cell); border: 1px solid transparent; transition: border-color .15s, background .15s; animation: pin .25s ease both; }
+@keyframes pin { from { opacity: 0; transform: translateY(4px); } }
+.atlas-full .p-list li:hover, .atlas-full .p-list li.on { border-color: color-mix(in srgb, var(--rail) 60%, transparent); background: color-mix(in srgb, var(--rail) 6%, var(--cell)); }
+.atlas-full .p-list a.t { display: block; padding: .6rem .9rem .1rem; font-weight: 600; font-size: .92rem; line-height: 1.35; color: var(--text-primary); text-decoration: none; }
+.atlas-full .p-list .m { display: flex; gap: .6rem; align-items: center; padding: 0 .9rem; font: .64rem var(--font-mono); color: var(--text-meta); }
+.atlas-full .p-list .m i { width: 7px; height: 7px; border-radius: 50%; }
+.atlas-full .p-list .m button { margin-left: auto; border: 0; background: none; font: inherit; color: var(--text-meta); cursor: pointer; padding: 0; }
+.atlas-full .p-list .m button:hover { color: var(--rail); }
+.atlas-full .p-list .x { position: relative; margin: .35rem 0 0; padding: .35rem .9rem .6rem 1.7rem; font-size: .8rem; line-height: 1.45; color: var(--text-muted); }
+.atlas-full .p-list .x::before { content: "↳"; position: absolute; left: .8rem; font-family: var(--font-mono); color: var(--text-meta); }
+.atlas-full .p-list .x span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.atlas-full .p-empty { font-size: .82rem; color: var(--text-meta); }
+.atlas-full .p-proj { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+.atlas-full .p-proj ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .9rem; }
+.atlas-full .p-proj a { font-size: .84rem; font-weight: 600; color: var(--text-primary); text-decoration: none; }
+.atlas-full .p-proj a:hover { color: var(--accent); }
+.atlas-full .p-proj small { display: block; font-size: .72rem; color: var(--text-meta); line-height: 1.35; }
+@media (max-width: 991.98px) {
+.atlas-full .terrain { grid-template-columns: minmax(0,1fr); height: auto; }
+.atlas-full .map-wrap { height: 64vh; min-height: 420px; }
+.atlas-full .panel { border-left: 0; overflow: visible; }
+.atlas-full .timebar .tb-cap { display: none; }
+.atlas-full .legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.atlas-full .legend button { flex: none; }
+.atlas-full .map-head { right: 3.4rem; }
+}
+.atlas-expand { position: absolute; z-index: 3; top: 7px; right: 7px; display: inline-flex; align-items: center; gap: .4rem; height: 26px; padding: 0 .55rem; border: 1px solid var(--border-soft); border-radius: 5px; background: color-mix(in srgb, var(--bg-panel) 88%, transparent); backdrop-filter: blur(4px); font: .66rem var(--font-mono); color: var(--text-meta); cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.atlas-expand svg { width: 12px; height: 12px; }
+.atlas-expand span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .25s ease; }
+.atlas-plot:hover .atlas-expand span, .atlas-expand:focus-visible span { max-width: 6rem; }
+.atlas-expand:hover, .atlas-expand:focus-visible { color: var(--rail); border-color: var(--rail); background: var(--bg-panel); }
+.atlas-full { position: fixed; inset: 0; z-index: 2000; background: var(--bg-primary); }
+.atlas-full[hidden] { display: none; }
+.atlas-full .terrain { height: 100vh; height: 100dvh; min-height: 0; border: 0; }
+.atlas-full .map-wrap { transition: none; }
+.atlas-full #map .relief, .atlas-full #map .hill, .atlas-full #map .grid, .atlas-full #map .terr, .atlas-full #map .trail { transition: opacity .5s ease; }
+.atlas-full.small #map .relief, .atlas-full.small #map .hill, .atlas-full.small #map .grid, .atlas-full.small #map .terr { opacity: 0; }
+.atlas-full.small .map-head, .atlas-full.small .zoomctl, .atlas-full.small .timebar { opacity: 0; transform: translateY(-6px); }
+.atlas-full .map-head, .atlas-full .zoomctl, .atlas-full .timebar { transition: opacity .35s ease .25s, transform .35s ease .25s; }
+.atlas-full .timebar { transform: none; }
+.atlas-full.small .timebar { transform: translateY(8px); }
+.atlas-full .panel { transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+.atlas-full.small .panel { transform: translateX(40px); opacity: 0; }
+.p-top { display: flex; align-items: center; justify-content: space-between; margin: -.2rem 0 .4rem; }
+.p-k { font: .64rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-meta); }
+.af-close { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem; border: 1px solid var(--border-strong); border-radius: 99px; background: none; font: .7rem var(--font-mono); color: var(--text-muted); cursor: pointer; }
+.af-close kbd { padding: 0 .3rem; border: 1px solid var(--border-soft); border-radius: 3px; background: var(--cell); font: .6rem var(--font-mono); color: var(--text-meta); box-shadow: none; }
+.af-close:hover { color: var(--rail); border-color: var(--rail); }
+html.af-open { overflow: hidden; }
+@media (max-width: 991.98px) { .atlas-full { overflow: auto; } .atlas-full .terrain { height: auto; } .af-close kbd { display: none; } .af-close { position: fixed; z-index: 6; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--bg-panel); box-shadow: 0 6px 20px rgba(0,0,0,.2); } }
+@media (prefers-reduced-motion: reduce) { .atlas-full * { transition: none !important; } }
+/* one look: the full map is the small atlas's terminal screen, grown */
+.atlas-full .map-wrap { background-color: var(--bg-panel); background-image: radial-gradient(circle, color-mix(in srgb, var(--text-meta) 30%, transparent) 0.7px, transparent 1.1px); background-size: 14px 14px; }
+.atlas-full #map .relief path { stroke-dasharray: 0.1 6; stroke-linecap: round; stroke-width: 1.4; stroke-opacity: .32; }
+.atlas-full #map .trail { stroke-dasharray: 0.1 4; stroke-width: 1.3; stroke-opacity: .45; }
+.atlas-full #map .trail.on { stroke-dasharray: 0.1 3; stroke-width: 2; }
+.atlas-full #map .terr { font-family: var(--font-mono); text-transform: none; letter-spacing: .04em; stroke: var(--bg-panel); }
+.atlas-full #map .post text { font-family: var(--font-mono); stroke: var(--bg-panel); }
+.atlas-full #map .post .dot { stroke: var(--bg-panel); stroke-width: 1.5; }
+.atlas-full #map .post .halo { stroke-dasharray: 2 3; }
+.atlas-full #map .ping { fill: none; stroke: var(--rail); vector-effect: non-scaling-stroke; }
+.atlas-full .timebar { bottom: 34px; border-radius: 4px; background: color-mix(in srgb, var(--bg-panel) 92%, transparent); }
+.atlas-full #tb .bar { rx: 0; }
+.atlas-full .atlas-status { z-index: 4; height: 24px; font-size: .7rem; }
+.atlas-full .atlas-status .s-keys { display: inline; color: var(--text-meta); margin-left: auto; }
+.atlas-full .atlas-status .s-pos { margin-left: 0; }
+.atlas-full .legend { gap: .15rem .9rem; padding: .35rem .7rem; border: 1px solid var(--border-soft); border-radius: 4px; background: color-mix(in srgb, var(--bg-panel) 92%, transparent); width: fit-content; max-width: 100%; }
+.atlas-full .legend button { padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; font-size: .68rem; color: var(--text-meta); }
+.atlas-full .legend button::before { content: "#"; opacity: .6; }
+.atlas-full .legend button i { width: 7px; height: 7px; margin-right: -.1rem; }
+.atlas-full .legend button:hover, .atlas-full .legend button[aria-pressed="true"] { color: var(--rail); }
+.atlas-full .zoomctl { border-radius: 4px; }
+.atlas-full .tip { border-radius: 4px; font-family: var(--font-mono); }
+.atlas-full .tip b, .atlas-full .tip p { font-family: var(--font-body); }
+@media (max-width: 767.98px) { .atlas-full .atlas-status .s-keys { display: none; } .atlas-full .atlas-status .s-pos { margin-left: auto; } }
+.atlas-full .p-k.atlas-cap { padding: 0; font-size: .72rem; letter-spacing: 0; text-transform: none; }
+.atlas-full .p-k.atlas-cap::before { content: "↳"; margin-right: .5rem; color: var(--text-meta); }
+.atlas-full .af-close { border-radius: 4px; }
+/* the In view list: the same cells as the Blog Feed */
+.atlas-full .p-list li { border-radius: 6px; }
+.atlas-full .p-list a.t { font-weight: 600; }
+.atlas-full .p-list .m { font-family: var(--font-mono); }
+
+.atlas-expand.busy { color: var(--rail); border-color: var(--rail); cursor: progress; }
+
 /* ── Post listing: input block → output ──────────────────────────────────── */
 
 #listing-blog-listings {
