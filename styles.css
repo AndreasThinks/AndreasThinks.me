@@ -2014,3 +2014,33 @@ footer.nav-footer .nav-footer-right a {
     padding: 0.35rem 0 0 1.9rem;
   }
 }
+
+/* ---------- About page (Margin layout) ----------
+   Prose on the right, a quiet sticky margin with photo and contact links on the left.
+   Copy is the original about text; nothing added. */
+.about-page #title-block-header { display: none; }
+.about-margin { display: grid; grid-template-columns: 11rem minmax(0, 36rem); gap: 3rem; margin-top: 1.4rem; align-items: start; }
+.about-side { position: sticky; top: 5rem; font-size: .85rem; }
+.about-side p { margin: 0; }
+.about-side .about-photo, .about-side img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: .8rem; }
+.about-side figure, .about-side .quarto-figure { margin: 0; }
+.about-margin > section, .about-main { margin-top: 0 !important; padding-top: 0 !important; }
+.about-name { display: block; font-size: .95rem; font-weight: 600; margin-bottom: .8rem; }
+.about-side ul { list-style: none; margin: 0; padding: .6rem 0 0; border-top: 1px solid var(--border-soft); }
+.about-side li { padding: .15rem 0; }
+.about-side ul a { font: .76rem var(--font-mono); color: var(--text-meta); text-decoration: none; }
+.about-side ul a:hover { color: var(--rail); }
+.about-side ul a .svg-inline--fa, .about-side ul a i { width: 1.2rem; opacity: .7; }
+.about-main h2.about-hi { font-size: 1.6rem; font-weight: 600; margin: 0 0 1rem !important; border: 0; padding: 0; }
+.about-main h2.about-hi::before { display: none; }
+.about-main p { font-size: 1.02rem; line-height: 1.7; }
+.about-note { margin: 1.4rem 0; padding: .2rem 0 .2rem 1rem; border-left: 2px solid var(--rail); }
+.about-note p { margin: 0 0 .3rem; }
+.about-label { font: .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-meta); }
+.about-note ul { list-style: none; margin: 0; padding: 0; color: var(--text-muted); }
+.about-note li { padding: .1rem 0; }
+@media (max-width: 800px) {
+  .about-margin { grid-template-columns: 1fr; gap: 1.5rem; margin-top: .5rem; }
+  .about-side { position: static; }
+  .about-side ul { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+}
