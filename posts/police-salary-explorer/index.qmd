@@ -47,6 +47,8 @@ viewof indexBy = Inputs.radio(
   {label: "Index by", value: "Absolute salary"}
 )
 
+viewof logScale = Inputs.toggle({label: "Log scale", value: false})
+
 viewof showBenchmarks = Inputs.toggle({label: "Show benchmark lines (min wage & median wage)", value: false})
 
 viewof showTable = Inputs.toggle({label: "Show data table", value: false})
@@ -132,14 +134,29 @@ yLabel = indexBy === "Absolute salary" ? (realTerms ? "Salary (2025 £)" : "Sala
 
 tickFormat = indexBy === "Absolute salary" ? "~s" : ".2f"
 
+// Readable ticks for a log axis: a fixed ladder, trimmed to the values on screen
+logTicks = {
+  const vals = data.map(d => d.Salary)
+    .concat(showBenchmarks ? minWageLine.map(d => d.Salary).concat(medianLine.map(d => d.Salary)) : []);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const ladder = indexBy === "Absolute salary"
+    ? [5e3, 7.5e3, 10e3, 15e3, 20e3, 25e3, 30e3, 40e3, 50e3, 60e3, 80e3, 100e3, 120e3]
+    : [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
+  return ladder.filter(t => t >= lo * 0.97 && t <= hi * 1.03);
+}
+
 chart = Plot.plot({
   width,
+  marginRight: showBenchmarks ? 80 : 20,
   height: 500,
   style: {
     background: "transparent",
     color: "currentColor"
   },
-  y: {grid: true, label: yLabel, tickFormat: tickFormat},
+  // Log scale: equal ratios get equal distance (0.5× and 2× sit the same way from 1×)
+  y: logScale
+    ? {type: "log", grid: true, label: yLabel, tickFormat: tickFormat, ticks: logTicks}
+    : {grid: true, label: yLabel, tickFormat: tickFormat},
   x: {label: "Year", tickFormat: "d", grid: true},
   // Fixed colour per rank, so toggling ranks doesn't reshuffle colours
   color: {
@@ -148,7 +165,9 @@ chart = Plot.plot({
     range: rankOrder.filter(l => data.some(d => d.Rank === l)).map(l => rankColours.get(l))
   },
   marks: [
-    Plot.ruleY([0]),
+    // A log axis has no zero; in multiple modes mark parity (1×) instead
+    logScale ? null : Plot.ruleY([0]),
+    logScale && indexBy !== "Absolute salary" ? Plot.ruleY([1], {strokeOpacity: 0.5}) : null,
     showBenchmarks ? Plot.lineY(minWageLine, {
       x: "Year",
       y: "Salary",
@@ -241,7 +260,7 @@ This interactive tool tracks starting and top-of-scale salaries across UK police
 
 The data reveals a sharp real-terms decline for new constables following the 2013 Winsor reforms [@govukwinsor; @bbc2013], and a broader stagnation across all ranks during the 2010–2020 austerity period [@smf2024]. Recent large pay awards (2022–2025) have begun to reverse some of this erosion [@prrb2024; @prrb2025].
 
-Use the controls to toggle ranks, switch between starting and top-of-scale pay (with **"Both"**, top of scale is drawn as a dashed line), compare nominal versus real-terms values, and index salaries against minimum wage or median full-time earnings. Toggle **"Show benchmark lines"** to overlay the minimum wage and median wage on the chart — this works in all three index modes, including when salaries are themselves expressed as a multiple.
+Use the controls to toggle ranks, switch between starting and top-of-scale pay (with **"Both"**, top of scale is drawn as a dashed line), compare nominal versus real-terms values, and index salaries against minimum wage or median full-time earnings. Toggle **"Log scale"** to compare ratios on equal footing: on a log axis, the same percentage change is the same height anywhere on the chart, so 0.5× and 2× the median wage sit equally far from 1×. Toggle **"Show benchmark lines"** to overlay the minimum wage and median wage on the chart — this works in all three index modes, including when salaries are themselves expressed as a multiple.
 
 ## Minimum wage and median earnings comparison
 
