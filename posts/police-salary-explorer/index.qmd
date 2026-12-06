@@ -245,7 +245,7 @@ Use the controls to toggle ranks, switch between starting and top-of-scale pay (
 
 ## Minimum wage and median earnings comparison
 
-Two useful benchmarks for police starting salaries are the UK minimum wage (now National Living Wage) and median full-time earnings, both expressed as full-time annual equivalents.
+Two useful benchmarks for police starting salaries are the UK minimum wage (now National Living Wage) and median full-time earnings, both expressed as full-time annual equivalents (minimum wage × 37.5 hours × 52 weeks; median weekly earnings × 52).
 
 **Minimum wage:** In 2000, a new PC earned roughly **2.4× the minimum wage**. By 2013, after the Winsor cut, this had fallen to **1.5×**. In 2025, it has recovered to approximately **1.3×** for post-2013 entrants. The Metropolitan Police premium kept Met PC starters at roughly **2.4–3.1×** the minimum wage before 2013, but that has since narrowed to about **1.85×** in 2025.
 
@@ -253,7 +253,7 @@ Two useful benchmarks for police starting salaries are the UK minimum wage (now 
 
 These ratios matter because they show whether policing remains an economically attractive career relative to both the legal floor and the typical middle-income job. The data suggests policing has slipped from a solidly middle-income profession to one that now sits closer to the median, with significant variation by force.
 
-Source: ONS ASHE median gross weekly earnings for full-time employees [@onscpi].
+Sources: ONS ASHE median gross weekly earnings for full-time employees, April of each year [@onsashe]; adult minimum wage rates [@nmwrates].
 
 ## Key findings
 
@@ -290,7 +290,8 @@ The Metropolitan Police has historically paid a significant London premium. In 2
 - **PC (National & Metropolitan)** starting pay is year-by-year from official sources.
 - **PC top of scale** uses the published maximum for 2000 and 2010, then applies each year's pay award (including the 2011–2012 freeze); 2001–2009 are interpolated. **Met PC top of scale** adds the Met starting premium (London Weighting and allowances) to the national top of scale.
 - **Sergeant, Inspector, and Superintendent** data uses known anchor points with linear interpolation for intervening years.
-- **Minimum wage** data uses the adult National Minimum Wage / National Living Wage rate, expressed as a full-time annual equivalent.
+- **Minimum wage** data uses the top adult National Minimum Wage / National Living Wage rate set in each year, at 37.5 hours a week for 52 weeks [@nmwrates]. The age band for the top rate changed over time (22+, 21+, 25+, 23+, then 21+).
+- **Median wage** is ONS ASHE median gross weekly pay for full-time employees in April, × 52 [@onsashe]. This runs slightly above ASHE's own median annual figure (£39,039 in 2025), which only counts people in the same job all year.
 - **Real-terms figures** adjust nominal salaries to 2025 GBP using UK CPI (2015 = 100) [@onscpi].
 - **Metropolitan Police** starting salaries include London Weighting and London Allowances.
 
