@@ -116,7 +116,7 @@ Linear interpolation assumes constant annual change between anchor years. This s
 1. **2010–2012 pay freeze:** Most ranks saw no increase, but interpolation smooths this into gradual change.
 2. **2013 Winsor disruption:** The abrupt cut to PC starting salaries is captured, but senior rank impacts may be understated.
 3. **London Allowances:** Metropolitan PC figures include historical London Weighting + Allowances, but exact year-to-year allowance changes are not all individually verified.
-4. **Top-of-scale figures:** Less frequently published than starting salaries; some inferred from pay scale structures.
+4. **Top-of-scale figures:** PC top of scale is the published maximum for 2000 and 2010 carried forward with each annual pay award (2001–2009 interpolated); Met PC top of scale adds the Met starting premium to the national figure.
 
 ---
 
