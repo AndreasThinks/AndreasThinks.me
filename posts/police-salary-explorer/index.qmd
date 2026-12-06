@@ -14,18 +14,18 @@ format:
 ---
 
 <style>
-/* Theme-aware chart colours */
-.police-chart {
-  color: inherit;
-}
-.police-chart svg {
+/* Chart and tooltip colours follow the site's light/dark tokens */
+svg[class^="plot-"] {
+  --plot-background: var(--bg-panel);
+  color: var(--text-primary);
   background: transparent !important;
 }
-[data-theme="dark"] .police-chart {
-  color: #f4f7ff;
+svg[class^="plot-"] g[aria-label="tip"] path {
+  fill: var(--bg-panel);
+  stroke: var(--border-strong);
 }
-[data-theme="light"] .police-chart {
-  color: #0b1220;
+svg[class^="plot-"] g[aria-label="tip"] text {
+  fill: var(--text-primary);
 }
 </style>
 
@@ -206,7 +206,7 @@ chart = Plot.plot({
       fill: "Rank",
       r: 2.5,
       channels: {Point: "Point"},
-      tip: {format: {Salary: indexBy === "Absolute salary" ? ",.0f" : ".2f"}}
+      tip: {format: {x: "d", y: indexBy === "Absolute salary" ? ",.0f" : ".2f"}}
     })
   ].filter(Boolean)
 })
