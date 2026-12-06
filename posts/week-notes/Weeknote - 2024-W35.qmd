@@ -3,6 +3,7 @@ title: "Weeknote - 2024-W35"
 date: "09-01-2024"
 categories:
   - week-notes
+  - AI
 description: |
  Reflections on post-holiday productivity slumps and UK's AI education gaps.
  Exploring tools for converting scientific papers to HTML and AI-powered

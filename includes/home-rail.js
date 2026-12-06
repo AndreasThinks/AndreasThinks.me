@@ -21,3 +21,41 @@
     el.querySelector(".listing-title").append(tag);
   });
 })();
+
+// The feed, tightened: each post's date and reading time move up into its tag line,
+// the first post of each year shows the year in the margin, and the heading counts the posts.
+(function () {
+  const items = [...document.querySelectorAll("#listing-blog-listings .quarto-post")];
+  let year = null;
+  items.forEach((el) => {
+    const meta = el.querySelector(".metadata");
+    const date = el.querySelector(".listing-date")?.textContent.trim() || "";
+    const mins = el.querySelector(".listing-reading-time")?.textContent.trim() || "";
+    let cats = el.querySelector(".listing-categories");
+    if (!cats) {
+      cats = document.createElement("div");
+      cats.className = "listing-categories";
+      el.querySelector(".listing-description")?.before(cats);
+    }
+    const ms = +el.dataset.listingDateSort;
+    const d = ms ? new Date(ms) : null;
+    const inline = document.createElement("span");
+    inline.className = "meta-inline";
+    inline.textContent = [d ? d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : date, mins].filter(Boolean).join(" · ");
+    cats.append(inline);
+    meta?.remove();
+    const y = d ? d.getUTCFullYear() : null;
+    if (y && y !== year) {
+      year = y;
+      const mark = document.createElement("span");
+      mark.className = "yr"; mark.textContent = y; mark.setAttribute("aria-hidden", "true");
+      el.append(mark);
+    }
+  });
+  const h = document.querySelector("#blog-feed > h2, .home-main > h2");
+  if (h && items.length) {
+    const n = document.createElement("span");
+    n.className = "feed-count"; n.textContent = `${items.length} posts`;
+    h.append(n);
+  }
+})();

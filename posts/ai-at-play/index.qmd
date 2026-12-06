@@ -11,6 +11,7 @@ categories:
   - AI
   - open-source
   - games
+  - experiments
 filters:
   - open-social-comments
 mastodon_comments:
