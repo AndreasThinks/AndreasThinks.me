@@ -39,7 +39,7 @@ website:
         href: https://www.linkedin.com/in/avarotsis/
         aria-label: LinkedIn
       - icon: envelope
-        href: mailto:andreas.varotsis@gmail.com
+        href: mailto:hello@andreasthinks.me
         aria-label: Email
       - icon: rss
         href: index.xml
@@ -73,7 +73,7 @@ website:
         href: https://www.linkedin.com/in/avarotsis/
       - text: "{{< fa envelope >}}"
         aria-label: Email
-        href: mailto:andreas.varotsis@gmail.com
+        href: mailto:hello@andreasthinks.me
       - text: "{{< fa rss >}}"
         aria-label: RSS feed
         href: index.xml
