@@ -63,6 +63,16 @@ rankMap = new Map([
   ["Superintendent", {code: "Supt", label: "Superintendent"}],
 ])
 
+rankOrder = ["PC (National)", "PC (Metropolitan)", "Sergeant", "Inspector", "Superintendent"]
+
+rankColours = new Map([
+  ["PC (National)", "#f28e2b"],
+  ["PC (Metropolitan)", "#b07aa1"],
+  ["Sergeant", "#e15759"],
+  ["Inspector", "#4e79a7"],
+  ["Superintendent", "#59a14f"],
+])
+
 data = {
   const rows = [];
   for (const d of raw) {
@@ -131,7 +141,12 @@ chart = Plot.plot({
   },
   y: {grid: true, label: yLabel, tickFormat: tickFormat},
   x: {label: "Year", tickFormat: "d", grid: true},
-  color: {legend: true},
+  // Fixed colour per rank, so toggling ranks doesn't reshuffle colours
+  color: {
+    legend: true,
+    domain: rankOrder.filter(l => data.some(d => d.Rank === l)),
+    range: rankOrder.filter(l => data.some(d => d.Rank === l)).map(l => rankColours.get(l))
+  },
   marks: [
     Plot.ruleY([0]),
     showBenchmarks ? Plot.lineY(minWageLine, {
@@ -170,12 +185,19 @@ chart = Plot.plot({
       fontSize: 11,
       textAnchor: "start"
     }) : null,
-    Plot.lineY(data, {
+    // One line per rank *and* pay point, so "Both" doesn't zigzag between them
+    Plot.lineY(data.filter(d => d.Point === "Start"), {
+      x: "Year",
+      y: "Salary",
+      stroke: "Rank",
+      strokeWidth: 2.5
+    }),
+    Plot.lineY(data.filter(d => d.Point === "Top"), {
       x: "Year",
       y: "Salary",
       stroke: "Rank",
       strokeWidth: 2.5,
-      tip: true
+      strokeDasharray: payPoint === "Both" ? "6,3" : null
     }),
     Plot.dot(data, {
       x: "Year",
@@ -183,7 +205,8 @@ chart = Plot.plot({
       stroke: "Rank",
       fill: "Rank",
       r: 2.5,
-      tip: true
+      channels: {Point: "Point"},
+      tip: {format: {Salary: indexBy === "Absolute salary" ? ",.0f" : ".2f"}}
     })
   ].filter(Boolean)
 })
@@ -218,13 +241,13 @@ This interactive tool tracks starting and top-of-scale salaries across UK police
 
 The data reveals a sharp real-terms decline for new constables following the 2013 Winsor reforms [@govukwinsor; @bbc2013], and a broader stagnation across all ranks during the 2010–2020 austerity period [@smf2024]. Recent large pay awards (2022–2025) have begun to reverse some of this erosion [@prrb2024; @prrb2025].
 
-Use the controls to toggle ranks, switch between starting and top-of-scale pay, compare nominal versus real-terms values, and index salaries against minimum wage or median full-time earnings. Toggle **"Show benchmark lines"** to overlay the minimum wage and median wage on the chart — this works in all three index modes, including when salaries are themselves expressed as a multiple.
+Use the controls to toggle ranks, switch between starting and top-of-scale pay (with **"Both"**, top of scale is drawn as a dashed line), compare nominal versus real-terms values, and index salaries against minimum wage or median full-time earnings. Toggle **"Show benchmark lines"** to overlay the minimum wage and median wage on the chart — this works in all three index modes, including when salaries are themselves expressed as a multiple.
 
 ## Minimum wage and median earnings comparison
 
 Two useful benchmarks for police starting salaries are the UK minimum wage (now National Living Wage) and median full-time earnings, both expressed as full-time annual equivalents.
 
-**Minimum wage:** In 2000, a new PC earned roughly **2.4× the minimum wage**. By 2013, after the Winsor cut, this had fallen to **1.5×**. In 2025, it has recovered to approximately **1.3×** for post-2013 entrants. The Metropolitan Police premium has historically kept Met PCs at roughly **1.8–2.1×** the minimum wage.
+**Minimum wage:** In 2000, a new PC earned roughly **2.4× the minimum wage**. By 2013, after the Winsor cut, this had fallen to **1.5×**. In 2025, it has recovered to approximately **1.3×** for post-2013 entrants. The Metropolitan Police premium kept Met PC starters at roughly **2.4–3.1×** the minimum wage before 2013, but that has since narrowed to about **1.85×** in 2025.
 
 **Median full-time earnings:** In 2000, a new PC earned roughly **0.92× median full-time earnings** — slightly below the UK median. By 2013, this had fallen to **0.71×**. In 2025, a post-2013 PC starter earns approximately **0.78×** median earnings, while a Metropolitan PC earns roughly **1.10×**.
 
@@ -242,7 +265,7 @@ The chart shows this as a sharp discontinuity for PC (National) in 2013. Metropo
 
 ### Real-terms decline
 
-A constable starting in 2000 on £17,133 would need roughly £40,000 in 2025 to have equivalent purchasing power [@hansard2000]. The actual 2025 starting salary for post-2013 entrants is £31,164, a real-terms cut of roughly 22% versus 2000 [@polfedconstable; @points2prove2025]. Even the pre-2013 scale (£32,820 in 2025) barely matches the inflation-adjusted 2000 starter.
+A constable starting in 2000 on £17,133 would need roughly £32,400 in 2025 to have equivalent purchasing power, using the same CPI series as the chart [@hansard2000; @onscpi]. The actual 2025 starting salary for post-2013 entrants is £31,164, about 4% lower in real terms than in 2000 [@polfedconstable; @points2prove2025]. The fall from the 2010 peak is larger: the 2010 starter (£22,800) was worth about £35,200 in 2025 money, so today's starter is roughly 11% worse off. The pre-2013 scale (£32,820 in 2025) only just matches the inflation-adjusted 2000 starter.
 
 This pattern repeats across ranks. Sergeant, Inspector, and Superintendent starting salaries all stagnated in real terms between 2010 and 2020 before recovering partially in 2022–2025 [@prrb2024; @prrb2025].
 
@@ -264,7 +287,8 @@ The Metropolitan Police has historically paid a significant London premium. In 2
 
 ### Methodology
 
-- **PC (National & Metropolitan)** data is year-by-year from official sources.
+- **PC (National & Metropolitan)** starting pay is year-by-year from official sources.
+- **PC top of scale** uses the published maximum for 2000 and 2010, then applies each year's pay award (including the 2011–2012 freeze); 2001–2009 are interpolated. **Met PC top of scale** adds the Met starting premium (London Weighting and allowances) to the national top of scale.
 - **Sergeant, Inspector, and Superintendent** data uses known anchor points with linear interpolation for intervening years.
 - **Minimum wage** data uses the adult National Minimum Wage / National Living Wage rate, expressed as a full-time annual equivalent.
 - **Real-terms figures** adjust nominal salaries to 2025 GBP using UK CPI (2015 = 100) [@onscpi].
@@ -276,6 +300,8 @@ The Metropolitan Police has historically paid a significant London premium. In 2
 |:---|:---|:---|
 | PC National 1999–2025 | **High** | Multiple verified year-by-year sources |
 | PC Metropolitan 1999–2025 | **High** | Met Police careers + Metfriendly |
+| PC top of scale 2010–2025 | **High** | Published maximum and annual pay awards |
+| PC top of scale 2001–2009, Met top of scale | **Medium** | Interpolated / derived from the London premium |
 | Minimum Wage 1999–2025 | **High** | GOV.UK historical rates |
 | Sergeant, Inspector, Superintendent at 2000 | **High** | Direct from Hansard [@hansard2000] |
 | Sergeant, Inspector, Superintendent at 2024–2025 | **High** | Police Federation / Points2Prove |
