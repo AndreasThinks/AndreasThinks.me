@@ -198,8 +198,9 @@ def suggest(posts, Z, labels, topics, ignore):
     for i in range(n):
         if labels.count(labels[i]) < 2:
             continue  # alone in its topic, so there is nothing to compare with
-        best = max(range(len(topics)), key=lambda t: fit(i, t) if t != labels[i] else -1)
-        if best != labels[i] and fit(i, best) - own[i] >= CLOSER:
+        # only compare with topics that have a few posts; the middle of one or two posts is too noisy
+        best = max(range(len(topics)), key=lambda t: fit(i, t) if t != labels[i] and labels.count(t) >= 3 else -1)
+        if best != labels[i] and labels.count(best) >= 3 and fit(i, best) - own[i] >= CLOSER:
             out.append({"kind": "closer-to", "post": posts[i]["title"], "now": topics[labels[i]]["name"], "closer": topics[best]["name"],
                         "fit": [round(own[i], 2), round(fit(i, best), 2)]})
     for s in out:
