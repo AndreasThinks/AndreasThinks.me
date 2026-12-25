@@ -1,0 +1,153 @@
+# Use quoted YYYY, YYYY-MM or YYYY-MM-DD. The next job closes the previous one.
+# Add stops anywhere below events. The build sorts and places them by date.
+
+jobs:
+
+  - start: '2012'
+    name: Metropolitan Police
+    role: Constable to inspector
+    note: I joined the Met as a constable and left as an inspector. Along the way I led an emergency
+      response team and spent three years in the Strategic Insight Unit.
+
+  - start: 2022-06
+    name: Cabinet Office
+    role: Lead data scientist · i.AI founding team
+    note: I moved to the Cabinet Office in June 2022 and joined the founding team of i.AI. I worked
+      on a way to identify skills across the civil service using more than two million job adverts.
+
+  - start: '2023'
+    name: 10 Downing Street
+    role: Head of Government AI Capability
+    note: As Head of Government AI Capability I helped relaunch the Innovation Fellows programme and
+      built Evidence House. A prototype from one of our hackathons grew into Redbox, a document assistant
+      for civil servants.
+
+  - start: 2025-02
+    name: Palantir
+    role: Public sector data & AI
+    note: I joined Palantir in February 2025. I work with government teams on data and AI. The projects
+      alongside this line are things I’ve built or written about outside work.
+
+events:
+
+  - date: '2009'
+    until: '2012'
+    kind: milestone
+    title: SOAS · Economics and Politics
+    note: I studied Economics and Politics at SOAS in London.
+
+  - date: '2016'
+    kind: milestone
+    title: MSc Crime Science · UCL
+    until: '2019'
+    note: I did my MSc alongside full-time police work. For my dissertation I used spatial models
+      to look at the impact of policing in London.
+
+  - date: '2019'
+    kind: community
+    title: Police Rewired
+    until: '2022'
+    note: I helped run policing hackathons as an associate director at Police Rewired.
+
+  - date: 2020-11
+    kind: post
+    title: Forecasting police calls in LA
+    note: I used Prophet to forecast calls to the LAPD. Time series turned out to be rather more complicated
+      than I’d counted on.
+    url: /posts/lapd_and_prophet/lapd_and_prophet.html
+
+  - date: 2021-05
+    kind: post
+    title: What lockdown did to crime
+    note: I learnt R by looking at how robbery and burglary changed across London during lockdown.
+    url: /posts/lockdown_effect/index.html
+
+  - date: 2022-03
+    kind: post
+    title: Mapping robbery and police searches
+    note: A Christmas break spent learning spatial analysis in Python with London robbery and stop
+      and search records.
+    url: /posts/robbery_and_searches_in_space/robbery_and_searches_in_space.html
+
+  - date: 2022-12
+    kind: post
+    title: Does attending burglaries help?
+    note: I looked at burglary trends and what the available data could tell us about sending an officer
+      to every reported burglary.
+    url: /posts/burglary_attendance/index.html
+
+  - date: '2023'
+    kind: community
+    title: Society of Evidence Based Policing
+    until: '2025'
+    note: I served on the board of the Society of Evidence Based Policing as chair for data science.
+      I also kept working on policing research, including how to measure the effects of a new records
+      system.
+
+  - date: 2023-03
+    kind: project
+    title: CopBot
+    note: I tried using police guidance to get a language model to assess the risk in a missing person
+      case.
+    url: /posts/Copbot/explainer.html
+
+  - date: 2024-04
+    kind: project
+    title: Quarto comments via Mastodon
+    note: I built a Quarto extension so a conversation on Mastodon could double as the comments section
+      on my blog.
+    url: /posts/quarto_comments/index.html
+
+  - date: 2024-08
+    kind: project
+    title: Copbot Online
+    note: I put CopBot online so people could compare their risk assessments with the model’s.
+    url: /posts/copbot_online/index.html
+
+  - date: 2024-12
+    kind: post
+    title: Sharing more unfinished work
+    note: 'My resolution for 2025: publish more of the experiments I’d usually leave half-finished
+      on my computer.'
+    url: /posts/share-crappy-fiddles.html
+
+  - date: 2025-08
+    kind: project
+    title: AI at Risk
+    note: Four language models played Risk, negotiated with each other and, occasionally, betrayed
+      each other.
+    url: /posts/ai-at-play/index.html
+
+  - date: 2026-02
+    kind: project
+    title: Octosphere
+    note: An experiment in connecting research on Octopus to the open social web using AT Protocol.
+    url: /posts/octosphere/octosphere.html
+
+  - date: 2026-04
+    kind: project
+    title: Ten AI coaches play Blood Bowl
+    note: I put ten language models in charge of fantasy football teams. What happens to a plan when
+      a single unlucky roll can end your turn?
+    url: /posts/ankh-morpork-scramble/index.html
+
+  - date: 2026-04
+    kind: project
+    title: UK Police Salary Explorer
+    note: Compare starting and top-of-scale pay across police ranks, in cash or after inflation, from
+      1999 to 2025.
+    url: /posts/police-salary-explorer/index.html
+
+  - date: 2026-05
+    kind: post
+    title: When fewer commits don’t mean less work
+    note: AI tools seem to change how developers commit code. That makes commit counts a tricky measure
+      of how much work got done.
+    url: /posts/ai-tools-and-the-shape-of-commits/index.html
+
+  - date: 2026-10
+    kind: post
+    title: The Met reports resurfaced via FOI
+    note: I found reports from my old unit in responses to Freedom of Information requests and collected
+      them in one place.
+    url: /posts/siu-research-releases/index.html

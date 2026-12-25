@@ -2,6 +2,8 @@
 title: "About"
 image: images/round_me.png
 body-classes: about-page
+metadata-files: [timeline.yml]
+filters: [includes/timeline.lua]
 ---
 
 ::: {.about-margin}
@@ -19,6 +21,22 @@ body-classes: about-page
 
 ::: {.about-main}
 ## Hi! {.unnumbered .about-hi}
+
+```{=html}
+<a class="career-jump" href="#timeline">
+  <svg aria-hidden="true" viewBox="0 0 72 24" width="72" height="24" fill="none" stroke-width="4" stroke-linecap="round">
+    <path stroke="#5865da" d="M3 17h18L31 7"/>
+    <path stroke="#009988" d="M31 7h12"/>
+    <path stroke="#ad56b3" d="M43 7l10 10"/>
+    <path stroke="#de6b33" d="M53 17h16"/>
+    <g stroke="currentColor" fill="var(--bg-primary)" stroke-width="2">
+      <circle cx="11" cy="17" r="3.5"/><circle cx="31" cy="7" r="3.5"/>
+      <circle cx="43" cy="7" r="3.5"/><circle cx="61" cy="17" r="3.5"/>
+    </g>
+  </svg>
+  Explore my timeline <span aria-hidden="true">↓</span>
+</a>
+```
 
 I'm Andreas Varotsis. I work to improve how governments use data and evidence to address critical challenges in public safety and social cohesion. As a data scientist and public safety researcher, I draw on empirical, multi-disciplinary, and quantitative approaches to understand and build solutions for these problems. Since 2025, I've been doing this work at [Palantir](https://www.palantir.com), focused on government and public sector initiatives.
 
@@ -39,4 +57,7 @@ I use this site to showcase [my recent work](recent_work.qmd), and discuss [new 
 If you'd like to chat, hear more, or absolutely anything else, [on Matrix](https://matrix.to/#/@andreas.thinks:matrix.org) or by [email.](mailto:hello@andreasthinks.me)
 :::
 
+:::
+
+::: {#career-map}
 :::
