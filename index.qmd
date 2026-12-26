@@ -28,7 +28,23 @@ I'm Andreas, [a data scientist and public safety researcher working to improve t
 If you'd like to discuss professional work or collaborating on a project, [please say hello!](mailto:hello@andreasthinks.me)
 
 ::: {.hello}
-[say hello ✉](mailto:hello@andreasthinks.me){.pill .primary} [about](about.qmd){.pill} [talks & publications](recent_work.qmd){.pill}
+[{{< fa envelope >}} say hello](mailto:hello@andreasthinks.me){.qlink} [{{< fa file-lines >}} talks & publications](recent_work.qmd){.qlink}
+
+```{=html}
+<a class="career-jump" href="about.html#timeline">
+  <svg aria-hidden="true" viewBox="0 0 72 24" width="54" height="18" fill="none" stroke-width="4" stroke-linecap="round">
+    <path stroke="#5865da" d="M3 17h18L31 7"/>
+    <path stroke="#009988" d="M31 7h12"/>
+    <path stroke="#ad56b3" d="M43 7l10 10"/>
+    <path stroke="#de6b33" d="M53 17h16"/>
+    <g stroke="currentColor" fill="var(--bg-primary)" stroke-width="2">
+      <circle cx="11" cy="17" r="3.5"/><circle cx="31" cy="7" r="3.5"/>
+      <circle cx="43" cy="7" r="3.5"/><circle cx="61" cy="17" r="3.5"/>
+    </g>
+  </svg>
+  Explore my timeline <span aria-hidden="true">→</span>
+</a>
+```
 :::
 :::
 

@@ -999,6 +999,25 @@ main.content {
   .home-page .post-list .meta-inline { margin-left: 0; width: 100%; }
 }
 
+/* the intro, quieted to match the about page: no card, a hairline under it, and the
+   about page's small mono links plus its "Explore my timeline" link */
+.home-page .intro-panel { background: none; border: 0; border-bottom: 1px solid var(--border-soft); border-radius: 0; box-shadow: none; animation: none;
+  grid-template-columns: 72px minmax(0, 1fr); align-items: start; padding: 0.4rem 0 1.4rem; margin: 0.9rem 0 2rem; }
+.home-page .profile-pic { width: 72px; height: 72px; }
+.home-page .intro-panel::before { top: 0.55rem; }
+.home-page .intro-copy p:first-of-type { font-size: 1.02rem; line-height: 1.7; }
+.home-page .intro-copy p { font-size: 0.95rem; line-height: 1.65; }
+.home-page .hello { gap: 0.3rem 1.1rem; align-items: center; }
+.home-page .hello a.qlink { font: 0.76rem var(--font-mono); color: var(--text-meta); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+.home-page .hello a.qlink:hover { color: var(--rail); }
+.home-page .hello a.qlink .svg-inline--fa, .home-page .hello a.qlink i { opacity: 0.7; }
+.home-page .hello a.career-jump { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.6rem; border-radius: 8px; background: var(--bg-elevated); color: var(--accent); font: 600 0.8rem var(--font-body); text-decoration: none; }
+.home-page .hello a.career-jump:hover, .home-page .hello a.career-jump:focus-visible { box-shadow: inset 0 0 0 1px var(--rail); }
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .hello a.career-jump span { transition: transform 0.18s; }
+  .home-page .hello a.career-jump:is(:hover, :focus-visible) span { transform: translateX(3px); }
+}
+
 
 /* ── Homepage full map: the atlas, full screen ───────────────────────────── */
 /* includes/atlas-full.js. The atlas's corner button grows the map out of its box. Same     */
