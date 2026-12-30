@@ -612,6 +612,11 @@ html[data-theme="dark"] #timeline {
   --l5: #83c8fa;
   --l6: #ebc972;
 }
+/* The section is focusable (tabindex=-1) only as a jump target; clicking
+   inside it shouldn't draw a focus ring round the whole map. */
+#timeline:focus {
+  outline: none;
+}
 #timeline [hidden] {
   display: none !important;
 }
