@@ -12,6 +12,8 @@ categories:
 draft: true
 toc: true
 toc-title: "In this essay"
+reference-location: document
+footnotes-hover: false
 include-in-header:
   text: '<meta name="robots" content="noindex, nofollow">'
 ---
@@ -59,17 +61,13 @@ It is tempting to think of your bandwidth as "hours I've got to do stuff", and j
 
 Holding stuff in your brain isn't free. On the average day, my brain is full of *so much* jank: it's like the shameful laundry chair you keep swapping piles on. But these things aren't free. No matter how good you are at shoving these into the darker corners of your head (and trust me, I am *very* good at shoving things into forgotten bits of my head), they still sit there. There is no clean standby mode: you are holding those processes, and you won't register just how much they're slowing you down until you clear your cache.
 
-Even if you were some sort of avoidance artiste who could ignore things like X (which, again, I absolutely am), this stuff still disguises the key costs: to get stuff done, switching matters. We had to learn this the hard way from social media: you cannot be effective on one screen and doomscroll with the other, and your agent pinging you a job completion is just as distracting as that hot Instagram girl, no matter how much more wholesome it feels.
+Even if you were some sort of avoidance artiste who could ignore things like X (which, again, I absolutely am), this stuff still disguises the key costs: to get stuff done, switching matters. We had to learn this the hard way from social media: you cannot be effective on one screen and doomscroll with the other, and your agent pinging you a job completion is just as distracting as that hot Instagram girl, no matter how much more wholesome it feels.[^notifications]
 
-::: {.column-margin}
-**Ignoring it isn't the same as not receiving it.** In a lab attention task, four incoming calls or texts produced a greater rise in attention-lapse errors than no notifications, even among participants who never checked their phones (**166 students analysed**). This measured sustained attention, not workplace productivity. [Stothart, Mitchum & Yehnert (2015)](https://doi.org/10.1037/xhp0000100).
-:::
+[^notifications]: **Even ignored alerts have a cost.** Four calls or texts produced a greater rise in attention-lapse errors than no alerts in a lab study (**166 students analysed**), without participants checking their phones. This measured attention, not productivity. [Stothart et al. (2015)](https://doi.org/10.1037/xhp0000100).
 
-There's also another lesson from [a book I half read, *Slow Productivity*, by Cal Newport](https://calnewport.com/slow/), that I should have remembered here too: downtime matters for its own sake. There is a reason every auteur recluse goes to hide away in the distant countryside for months on end while working on his latest masterpiece: there is value in the downtime itself.
+There's also another lesson from [a book I half read, *Slow Productivity*, by Cal Newport](https://calnewport.com/slow/), that I should have remembered here too: downtime matters for its own sake. There is a reason every auteur recluse goes to hide away in the distant countryside for months on end while working on his latest masterpiece: there is value in the downtime itself.[^email]
 
-::: {.column-margin}
-**Less checking, less stress.** In a two-week experiment with **124 adults**, limiting email checks to **three times daily** reduced self-reported daily stress compared with unrestricted checking (a small-to-moderate effect, **Cohen's d = 0.37**). This was a stress benefit, not a measured productivity gain. [Kushlev & Dunn (2015), full paper](https://kushlev.com/s/2015-KushlevDunn-Email.pdf).
-:::
+[^email]: **Less checking, less stress.** In a two-week experiment with **124 adults**, limiting email checks to **three times daily** reduced daily stress versus unrestricted checking (**Cohen's d = 0.37**). This measured self-reported stress, not productivity. [Kushlev & Dunn (2015), full paper](https://kushlev.com/s/2015-KushlevDunn-Email.pdf).
 
 ---
 
