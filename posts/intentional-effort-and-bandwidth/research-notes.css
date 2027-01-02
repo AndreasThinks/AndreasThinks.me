@@ -1,0 +1,25 @@
+/* Keep Quarto's native popovers readable with this site's custom theme toggle. */
+.tippy-box[data-theme~="quarto"] {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+}
+.tippy-box[data-theme~="quarto"] .tippy-content,
+.tippy-box[data-theme~="quarto"] .tippy-content p,
+.tippy-box[data-theme~="quarto"] .tippy-content strong {
+  color: var(--text-primary);
+}
+.tippy-box[data-theme~="quarto"] .tippy-content a {
+  color: var(--accent);
+}
+.tippy-box[data-theme~="quarto"] .tippy-arrow {
+  color: var(--bg-elevated);
+}
+
+/* Hide the duplicate list only with a fine hover pointer and native popovers
+   initialized (Tippy adds aria-expanded). Retain touch, no-JS and print fallbacks. */
+@media screen and (hover: hover) and (pointer: fine) {
+  body:has(a.footnote-ref[aria-expanded]) section.footnotes {
+    display: none;
+  }
+}
