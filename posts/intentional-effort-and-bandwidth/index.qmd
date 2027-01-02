@@ -1,0 +1,70 @@
+---
+title: "To thrive in 2027, jealously guard your bandwidth"
+subtitle: "Be ruthless with your effort, even when doing work feels free."
+description: "AI makes producing things feel almost free. Attention, recovery and the effort that changes us still have a cost. A resolution for working more intentionally in 2027."
+author: "Andreas Varotsis"
+date: "2027-01-02"
+categories:
+  - AI
+  - productivity
+  - attention
+  - personal reflections
+draft: true
+toc: true
+toc-title: "In this essay"
+include-in-header:
+  text: '<meta name="robots" content="noindex, nofollow">'
+---
+
+::: {.callout-note appearance="simple" icon="false"}
+## Draft
+A work in progress.
+:::
+
+I've been on holiday just over 24 hours, and something magical is happening. My brain feels... sparky? Busy? Maybe stretchy? I feel like I've got a thousand meaningful, *worthy* ideas. I want to write essays, ponder life, start a goddamn members' club for inspired nerds where we argue into the wee hours on whisky and put the world to rights like a modern-day Tocqueville.
+
+For the first time in bloody ages, I feel like I can really **think**. I love it and want to bottle it into a magic jar.
+
+And you know what? I have this reflection *every single damn time I go on holiday*. I'm a man who never travels anywhere without two laptops, three notebooks, and four agents, and somehow I always forget that none of it can make up for being bloody left alone to relax for a day.
+
+I know this is hardly a radical revelation, but something *has* changed for all of us this year: for the first time ever, *doing work feels free*. You can be sat on a beach, sipping a daiquiri in one hand while pinging Claude in the other, or even just nudging it with whichever piece of AI-enabled jewellery you've committed to, and work will happen, and it'll feel damn good.
+
+Except work hasn't really happened... right? That's not to say something hasn't been built, and that output isn't valuable... but you haven't done the work, and my brain can absolutely not tell the difference, and that's slightly terrifying.
+
+Hence, my dedication to how I'm going to survive and not be overwhelmed in 2027: I'm going to jealously guard my bandwidth, and I'm going to be ruthlessly intentional with my effort, and I think maybe you should too.
+
+## On work and rewards
+
+We all grew up in a world where doing hard work would reward you with certain *stuff*. This essay. That web app you've been working on. That paper you never got around to finishing, that scientific analysis you never quite got over the line. We all had loads of them lying on our doom pile, and that's because getting them done was damn hard.
+
+So sometimes, when you finally did the work, you built the thing, the world made you feel good: your boss told you what a wonderful person you were, your friends cooed over your worldly insights, and [random internet strangers would reward you on Hacker News](https://timjansen.id/p/feed/post/21).
+
+My brain was goddamn wired for that world, where making stuff felt great. But you know what? It turns out building stuff is easy now, and my brain has no idea how to deal with that.
+
+I'm a monkey that has somehow stumbled out of the jungle and straight into a Vegas bottomless buffet: faced with an endless conveyor belt of confusingly graded wagyu beef and lobster dishes I'm not in the right social circles for, all my neurons are furiously firing and telling me to shove it down my gullet in case this all turns out to be some deranged dream. In a world of starvation, I'm the man who has discovered the Big Mac... but it's not going away, so I'm going to have to get used to living in the world of McDonald's.
+
+We're rewarded for outputs because they're evidence of hard work that has been done: that you've done work that's useful to you (because working hard is really about practice and habits) and useful to others, because [it's evidence that thinking has happened](https://muratbuffalo.blogspot.com/2026/11/writing-as-thinking-tool.html). We have brains that are predisposed to see these outputs as crack, and sit there spinning up agents while we feel the rush of dopamine... but if we want to survive in 2027, we need to figure out how to rewire that signal to reward the stuff that actually does matter: real damn hard thought. Real damn hard effort. Real meaningful practice.
+
+The worst part is that doing all this stuff feels so easy. It feels *free*... and that's why I forget about the magic of holidays, until I remember they're not.
+
+## On bandwidth and why you should keep it safe
+
+Which brings me on to bandwidth, and why, this year, finally, I'm going to proactively try to protect mine.
+
+I'm a man who likes to do a hundred things at once. I've never yet met a project I couldn't put on the backburner, ideally while I built an elaborate project management system (or at least started on it). I make the ADHD girly side of TikTok look focused. And up until quite recently, I thought that was... fine? I'm a man who enjoys spinning a lot of plates, and most of them do generally end up being put down. But then I go on holiday, and I remember the brain sparks. And I think the key difference is bandwidth.
+
+Bandwidth is how much space to think my brain has, and I think it's behind my holiday brain mystery. I first started meaningfully thinking about this after reading [*Uptime*, by Laura Mae Martin](https://lauramaemartin.com/book), and then promptly forgot the key lesson I should have taken away from it: if you want to do more, sometimes a healthy start is starting by doing less.
+
+It is tempting to think of your bandwidth as "hours I've got to do stuff", and just turn it into a big, amorphous, fungible blob: I've got four hours this afternoon, and three things to do, and if I can fit B in A, everything will be okay. But we kind of all know that's a lie, right?
+
+Holding stuff in your brain isn't free. On the average day, my brain is full of *so much* jank: it's like the shameful laundry chair you keep swapping piles on. But these things aren't free. No matter how good you are at shoving these into the darker corners of your head (and trust me, I am *very* good at shoving things into forgotten bits of my head), they still sit there. There is no clean standby mode: you are holding those processes, and you won't register just how much they're slowing you down until you clear your cache.
+
+Even if you were some sort of avoidance artiste who could ignore things like X (which, again, I absolutely am), this stuff still disguises the key costs: to get stuff done, switching matters. We had to learn this the hard way from social media: you cannot be effective on one screen and doomscroll with the other, and your agent pinging you a job completion is just as distracting as that hot Instagram girl, no matter how much more wholesome it feels.
+
+There's also another lesson from [a book I half read, *Slow Productivity*, by Cal Newport](https://calnewport.com/slow/), that I should have remembered here too: downtime matters for its own sake. There is a reason every auteur recluse goes to hide away in the distant countryside for months on end while working on his latest masterpiece: there is value in the downtime itself.
+
+---
+
+We've entered a world where distracting yourself is easier than it's ever been, and somehow, you can still feel productive doing it. Your agent is a productivity candy store, and it is so immensely tempting to run up the aisles and shove your face with *everything*. And that's fine! It's fun, and it can get stuff done... but don't just thoughtlessly give in to that siren song of promised productivity. Be aware of what you're doing and why you're doing it, and that, just like me, maybe your brain is way overloaded, with crossed wires showering you in dopamine signals from a bygone age like the light of a dying star.
+
+So this 2027, I'm aiming to be ruthlessly intentional with my bandwidth and focus, because as it gets easier and easier to ignore, it's also the only thing that matters. So this year, clear your damn cache, and let's get to work.
