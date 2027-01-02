@@ -13,7 +13,8 @@ draft: true
 toc: true
 toc-title: "In this essay"
 reference-location: document
-footnotes-hover: false
+footnotes-hover: true
+css: research-notes.css
 include-in-header:
   text: '<meta name="robots" content="noindex, nofollow">'
 ---
